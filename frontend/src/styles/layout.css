@@ -1,0 +1,14 @@
+.header,
+.footer {
+  padding: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.footer {
+  border-top: 1px solid #333;
+}
+
+.app-content {
+  padding: 2rem;
+  min-height: calc(100vh - 140px);
+}
