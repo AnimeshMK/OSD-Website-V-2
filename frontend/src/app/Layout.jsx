@@ -5,7 +5,7 @@ import "../styles/layout.css";
 
 export default function Layout() {
   return (
-    <div className="layout">
+    <div className="app-shell">
       <Header />
       <main className="app-content">
         <AppRoutes />

@@ -1,8 +1,320 @@
-export default function Home() {
+import React, { useState, useEffect, useRef } from 'react';
+import './home.css';
+
+const Home = () => {
+  const [typedText, setTypedText] = useState('');
+  const [showOutput, setShowOutput] = useState(false);
+  const canvasRef = useRef(null);
+  const fullCommand = 'whoami --capabilities';
+
+  // Matrix rain effect
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    const draw = () => {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#dc2626';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    };
+
+    const interval = setInterval(draw, 33);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Typing effect
+  useEffect(() => {
+    let index = 0;
+    const timer = setInterval(() => {
+      if (index < fullCommand.length) {
+        setTypedText(fullCommand.slice(0, index + 1));
+        index++;
+      } else {
+        clearInterval(timer);
+        setTimeout(() => setShowOutput(true), 500);
+      }
+    }, 100);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Counter animation
+  useEffect(() => {
+    const animateCounter = (id, target) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+
+      let current = 0;
+      const increment = target / 100;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target;
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current);
+        }
+      }, 20);
+    };
+
+    setTimeout(() => {
+      animateCounter('exploits', 1337);
+      animateCounter('systems', 247);
+      animateCounter('success', 99.9);
+    }, 1000);
+  }, []);
+
   return (
-    <>
-      <h1>Home</h1>
-      <p>This is the Home + About section of OffSecDiary V2.</p>
-    </>
+    <div className="home-content">
+      <canvas ref={canvasRef} className="matrix-bg"></canvas>
+      <div className="scanline"></div>
+      <div className="glitch-overlay"></div>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="hero-container">
+          <div className="hero-terminal">
+            <div className="terminal-header">
+              <span className="terminal-dot red"></span>
+              <span className="terminal-dot yellow"></span>
+              <span className="terminal-dot green"></span>
+              <span className="terminal-title">root@offsecdiary:~#</span>
+            </div>
+            <div className="terminal-body">
+              <div className="terminal-line">
+                <span className="prompt">root@offsecdiary</span>
+                <span className="path">~</span>
+                <span className="cursor">$</span>
+                <span className="command">{typedText}</span>
+                <span className="cursor-blink">|</span>
+              </div>
+              {showOutput && (
+                <div className="terminal-output">
+                  <div className="output-line">[+] Penetration Testing</div>
+                  <div className="output-line">[+] Red Team Operations</div>
+                  <div className="output-line">[+] Exploit Development</div>
+                  <div className="output-line">[+] Malware Analysis</div>
+                  <div className="output-line success">[SUCCESS] All systems operational</div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="hero-content">
+            <div className="glitch-wrapper">
+              <h1 className="hero-title" data-text="WE BREACH SYSTEMS">WE BREACH SYSTEMS</h1>
+            </div>
+            <p className="hero-subtitle">
+              <span className="code-bracket">&lt;</span>
+              Offensive Security | Pen-Testing | Red Team Operations
+              <span className="code-bracket">/&gt;</span>
+            </p>
+            <div className="hero-stats">
+              <div className="stat-item">
+                <span className="stat-number" id="exploits">0</span>
+                <span className="stat-label">EXPLOITS DISCOVERED</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number" id="systems">0</span>
+                <span className="stat-label">SYSTEMS SECURED</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number" id="success">0</span>
+                <span className="stat-label">% SUCCESS RATE</span>
+              </div>
+            </div>
+            <div className="hero-cta">
+              <a href="/events" className="btn btn-primary">
+                <span className="btn-text">INITIATE BREACH</span>
+              </a>
+              <a href="/about" className="btn btn-secondary">
+                <span className="btn-icon">&gt;&gt;</span> ACCESS INTEL
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="floating-code">
+          <div className="code-snippet" style={{top: '20%', left: '10%'}}>
+            <code>import socket</code>
+          </div>
+          <div className="code-snippet" style={{top: '60%', right: '15%'}}>
+            <code>exploit.execute()</code>
+          </div>
+          <div className="code-snippet" style={{bottom: '30%', left: '20%'}}>
+            <code>nc -lvp 4444</code>
+          </div>
+          <div className="code-snippet" style={{top: '40%', right: '10%'}}>
+            <code>chmod +x payload</code>
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities Section */}
+      <section className="threat-intel">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-tag">[ THREAT INTELLIGENCE ]</span>
+            <h2 className="section-title">
+              <span className="title-line"></span>
+              OUR OFFENSIVE CAPABILITIES
+              <span className="title-line"></span>
+            </h2>
+          </div>
+
+          <div className="capabilities-grid">
+            {[
+              {
+                title: 'PENETRATION TESTING',
+                description: 'Advanced vulnerability assessment and exploitation. We identify weaknesses before malicious actors do.',
+                techs: ['Metasploit', 'Burp Suite', 'Custom Tools']
+              },
+              {
+                title: 'RED TEAM OPERATIONS',
+                description: 'Full-spectrum adversary simulation. Testing your defenses with real-world attack scenarios.',
+                techs: ['MITRE ATT&CK', 'C2 Frameworks', 'Social Engineering']
+              },
+              {
+                title: 'EXPLOIT DEVELOPMENT',
+                description: 'Custom exploit creation and weaponization. Turning vulnerabilities into proof-of-concept attacks.',
+                techs: ['Binary Exploitation', 'Reverse Engineering', '0-Day Research']
+              },
+              {
+                title: 'MALWARE ANALYSIS',
+                description: 'Reverse engineering malicious code. Understanding threat actor tools, techniques, and procedures.',
+                techs: ['IDA Pro', 'Ghidra', 'Sandbox Analysis']
+              },
+              {
+                title: 'NETWORK EXPLOITATION',
+                description: 'Advanced network attacks and pivoting. Breaching perimeters and moving laterally through infrastructure.',
+                techs: ['Wireshark', 'Nmap', 'Pivoting']
+              },
+              {
+                title: 'SECURITY RESEARCH',
+                description: 'Cutting-edge vulnerability research. Discovering new attack vectors and defensive techniques.',
+                techs: ['CVE Discovery', 'Bug Bounty', 'Research Papers']
+              }
+            ].map((capability, index) => (
+              <div className="capability-card" key={index}>
+                <div className="card-header">
+                  <div className="card-icon">
+                    <div className="icon-hex"></div>
+                  </div>
+                  <h3 className="card-title">{capability.title}</h3>
+                </div>
+                <p className="card-description">{capability.description}</p>
+                <div className="card-footer">
+                  {capability.techs.map((tech, i) => (
+                    <span className="card-tech" key={i}>{tech}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline Section */}
+      <section className="timeline">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-tag">[ OPERATION LOGS ]</span>
+            <h2 className="section-title">
+              <span className="title-line"></span>
+              HOW WE OPERATE
+              <span className="title-line"></span>
+            </h2>
+          </div>
+
+          <div className="timeline-wrapper">
+            {[
+              {
+                number: '01',
+                title: 'RECONNAISSANCE',
+                description: 'Intelligence gathering and target profiling. We map your digital footprint and identify attack surfaces.'
+              },
+              {
+                number: '02',
+                title: 'VULNERABILITY ASSESSMENT',
+                description: 'Comprehensive scanning and enumeration. Every port, every service, every potential entry point.'
+              },
+              {
+                number: '03',
+                title: 'EXPLOITATION',
+                description: 'Controlled breach execution. We gain access using real-world adversary techniques and tools.'
+              },
+              {
+                number: '04',
+                title: 'POST-EXPLOITATION',
+                description: 'Privilege escalation and lateral movement. We demonstrate the full impact of a successful breach.'
+              },
+              {
+                number: '05',
+                title: 'REPORTING & REMEDIATION',
+                description: 'Detailed findings with actionable recommendations. We help you patch vulnerabilities and strengthen defenses.'
+              }
+            ].map((item, index) => (
+              <div className="timeline-item" key={index}>
+                <div className="timeline-marker">{item.number}</div>
+                <div className="timeline-content">
+                  <h3 className="timeline-title">{item.title}</h3>
+                  <p className="timeline-description">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="cta">
+        <div className="cta-container">
+          <div className="cta-terminal">
+            <div className="terminal-header">
+              <span className="terminal-dot red"></span>
+              <span className="terminal-dot yellow"></span>
+              <span className="terminal-dot green"></span>
+            </div>
+            <div className="cta-content">
+              <h2 className="cta-title">
+                <span className="cta-prompt">root@offsecdiary:~#</span> 
+                <span className="cta-command">./initiate_engagement.sh</span>
+              </h2>
+              <p className="cta-description">
+                Ready to test your defenses? Let's simulate a real attack and identify your vulnerabilities before threat actors do.
+              </p>
+              <div className="cta-buttons">
+                <a href="/enquiry" className="btn btn-primary">
+                  <span className="btn-text">START ENGAGEMENT</span>
+                </a>
+                <a href="/events" className="btn btn-secondary">
+                  <span className="btn-icon">&gt;&gt;</span> VIEW OPERATIONS
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
-}
+};
+
+export default Home;
