@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './home.css';
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
 
 const Home = () => {
+
   const [typedText, setTypedText] = useState('');
   const [showOutput, setShowOutput] = useState(false);
   const canvasRef = useRef(null);
@@ -84,12 +88,11 @@ const Home = () => {
 
   return (
     <div className="home-content">
-      <canvas ref={canvasRef} className="matrix-bg"></canvas>
-      <div className="scanline"></div>
-      <div className="glitch-overlay"></div>
-
-      {/* Hero Section */}
+      {/* Hero Section - Only section with matrix rain */}
       <section className="hero">
+        <canvas ref={canvasRef} className="matrix-bg"></canvas>
+        <div className="scanline"></div>
+        <div className="glitch-overlay"></div>
         <div className="hero-container">
           <div className="hero-terminal">
             <div className="terminal-header">
@@ -168,6 +171,59 @@ const Home = () => {
         </div>
       </section>
 
+      {/* WHY OFFSECDIARY */}
+      <section className="why-section">
+
+  <div className="why-header">
+    <div className="ops-label">[ WHY CHOOSE US ]</div>
+
+    <h2 className="section-title">
+              <span className="title-line"></span>
+              WHY OFFSECDIARY?
+              <span className="title-line"></span>
+            </h2>
+
+    <p className="why-quote">
+      "We Don't Teach Tools. We Build Operators."
+    </p>
+  </div>
+
+  <div className="why-grid">
+
+    <div className="why-card">
+      <h3>Real-World Focus</h3>
+      <p>
+        Training based on how real attackers operate — not theoretical
+        checklists or tool-driven workflows.
+      </p>
+    </div>
+
+    <div className="why-card">
+      <h3>Hands-On Execution</h3>
+      <p>
+        Labs, adversary simulations, CTFs, and live environments drive
+        every learning experience.
+      </p>
+    </div>
+
+    <div className="why-card">
+      <h3>Building Operators</h3>
+      <p>
+        We develop professionals capable of thinking, exploiting, and
+        defending — not just running scanners.
+      </p>
+    </div>
+
+  </div>
+
+  <div className="why-terminal">
+    OffSecDiary bridges the gap between theory and real-world offensive
+    security through research-driven, hands-on learning.
+  </div>
+
+</section>
+
+
       {/* Capabilities Section */}
       <section className="threat-intel">
         <div className="section-container">
@@ -182,37 +238,68 @@ const Home = () => {
 
           <div className="capabilities-grid">
             {[
-              {
-                title: 'PENETRATION TESTING',
-                description: 'Advanced vulnerability assessment and exploitation. We identify weaknesses before malicious actors do.',
-                techs: ['Metasploit', 'Burp Suite', 'Custom Tools']
-              },
-              {
-                title: 'RED TEAM OPERATIONS',
-                description: 'Full-spectrum adversary simulation. Testing your defenses with real-world attack scenarios.',
-                techs: ['MITRE ATT&CK', 'C2 Frameworks', 'Social Engineering']
-              },
-              {
-                title: 'EXPLOIT DEVELOPMENT',
-                description: 'Custom exploit creation and weaponization. Turning vulnerabilities into proof-of-concept attacks.',
-                techs: ['Binary Exploitation', 'Reverse Engineering', '0-Day Research']
-              },
-              {
-                title: 'MALWARE ANALYSIS',
-                description: 'Reverse engineering malicious code. Understanding threat actor tools, techniques, and procedures.',
-                techs: ['IDA Pro', 'Ghidra', 'Sandbox Analysis']
-              },
-              {
-                title: 'NETWORK EXPLOITATION',
-                description: 'Advanced network attacks and pivoting. Breaching perimeters and moving laterally through infrastructure.',
-                techs: ['Wireshark', 'Nmap', 'Pivoting']
-              },
-              {
-                title: 'SECURITY RESEARCH',
-                description: 'Cutting-edge vulnerability research. Discovering new attack vectors and defensive techniques.',
-                techs: ['CVE Discovery', 'Bug Bounty', 'Research Papers']
-              }
-            ].map((capability, index) => (
+  {
+    title: 'CTF BUILDING & HOSTING',
+    description:
+      'Design and hosting of real-world Capture The Flag challenges based on offensive security scenarios, attack methodologies, and practical exploitation techniques.',
+    techs: ['Real-World Scenarios', 'Attack Simulation', 'Hands-on Challenges']
+  },
+
+  {
+    title: 'OFFENSIVE SECURITY TRAINING',
+    description:
+      'Hands-on offensive security training programs focused on attacker mindset and real-world workflows.',
+    techs: [
+      '1 Month – Fundamentals',
+      '3 Months – Practical Exploitation',
+      '6 Months – Advanced Research'
+    ]
+  },
+
+  {
+    title: 'RESEARCH & DEVELOPMENT',
+    description:
+      'Offensive security research covering vulnerabilities, attack vectors, product concepts, and emerging threat techniques.',
+    techs: ['Vulnerability Research', 'Attack Vectors', 'Security Innovation']
+  },
+
+  {
+    title: 'FREE WORKSHOPS',
+    description:
+      'Community-driven cybersecurity workshops focused on practical offensive security learning and awareness.',
+    techs: ['Live Workshops', 'Hands-on Labs', 'Community Learning']
+  },
+
+  {
+    title: 'PENETRATION TESTING & VA',
+    description:
+      'Ethical penetration testing and vulnerability assessments based on realistic attacker behavior and structured methodologies.',
+    techs: ['Manual Testing', 'Adversary Simulation', 'Security Assessment']
+  },
+
+  {
+    title: 'SECURITY TOOL DEVELOPMENT',
+    description:
+      'Development of custom offensive security tools for research, automation, and practical security testing.',
+    techs: ['Automation Tools', 'Research Utilities', 'Custom Frameworks']
+  },
+
+  {
+    title: 'EXPERT SESSIONS',
+    description:
+      'Industry-led expert sessions covering real attack case studies and advanced cybersecurity concepts.',
+    techs: ['Case Studies', 'Technical Talks', 'Advanced Concepts']
+  },
+
+  {
+    title: 'SHADOW CORPS PROGRAM',
+    description:
+      'Campus ambassador program focused on community building, cybersecurity awareness, and leadership development.',
+    techs: ['Community Leadership', 'Campus Outreach', 'Security Advocacy']
+  }
+]
+               
+            .map((capability, index) => (
               <div className="capability-card" key={index}>
                 <div className="card-header">
                   <div className="card-icon">
@@ -231,60 +318,104 @@ const Home = () => {
           </div>
         </div>
       </section>
+      {/* JOIN US BLOCK */}
+<section className="join-section">
 
-      {/* Timeline Section */}
-      <section className="timeline">
-        <div className="section-container">
-          <div className="section-header">
-            <span className="section-tag">[ OPERATION LOGS ]</span>
-            <h2 className="section-title">
-              <span className="title-line"></span>
-              HOW WE OPERATE
-              <span className="title-line"></span>
-            </h2>
-          </div>
+  <div className="section-container">
 
-          <div className="timeline-wrapper">
-            {[
-              {
-                number: '01',
-                title: 'RECONNAISSANCE',
-                description: 'Intelligence gathering and target profiling. We map your digital footprint and identify attack surfaces.'
-              },
-              {
-                number: '02',
-                title: 'VULNERABILITY ASSESSMENT',
-                description: 'Comprehensive scanning and enumeration. Every port, every service, every potential entry point.'
-              },
-              {
-                number: '03',
-                title: 'EXPLOITATION',
-                description: 'Controlled breach execution. We gain access using real-world adversary techniques and tools.'
-              },
-              {
-                number: '04',
-                title: 'POST-EXPLOITATION',
-                description: 'Privilege escalation and lateral movement. We demonstrate the full impact of a successful breach.'
-              },
-              {
-                number: '05',
-                title: 'REPORTING & REMEDIATION',
-                description: 'Detailed findings with actionable recommendations. We help you patch vulnerabilities and strengthen defenses.'
-              }
-            ].map((item, index) => (
-              <div className="timeline-item" key={index}>
-                <div className="timeline-marker">{item.number}</div>
-                <div className="timeline-content">
-                  <h3 className="timeline-title">{item.title}</h3>
-                  <p className="timeline-description">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <div className="section-header">
+      <span className="section-tag">[ JOIN THE NETWORK ]</span>
+
+      <h2 className="section-title">
+        <span className="title-line"></span>
+        WHO CAN JOIN
+        <span className="title-line"></span>
+      </h2>
+
+      <p className="join-intro">
+        OffSecDiary programs are open to individuals genuinely interested in
+        offensive security and hands-on cybersecurity learning.
+      </p>
+    </div>
+
+    <div className="join-grid">
+
+      <div className="join-card">
+        <h3>Eligible Participants</h3>
+        <ul>
+          <li>Students seeking practical exposure to offensive security</li>
+          <li>Beginners starting a cybersecurity career</li>
+          <li>Working professionals upskilling in offensive security</li>
+          <li>Security enthusiasts passionate about research & ethical hacking</li>
+        </ul>
+      </div>
+
+      <div className="join-card">
+        <h3>Eligibility Criteria</h3>
+        <ul>
+          <li>Basic computer & networking knowledge recommended</li>
+          <li>Strong interest in ethical cybersecurity learning</li>
+          <li>Willingness for hands-on labs & real-world scenarios</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+      
+      {/* OUR TEAM SECTION */}
+      <OurTeamSection />
+      
+{/* ================= ACHIEVEMENTS & IMPACT ================= */}
+<section className="unified-section">
+
+  <div className="section-header">
+    <span className="section-tag">[ IMPACT METRICS ]</span>
+
+    <h2 className="section-title">
+      <span className="title-line"></span>
+      ACHIEVEMENTS & IMPACT
+      <span className="title-line"></span>
+    </h2>
+  </div>
+
+  <div className="impact-grid">
+
+    {[
+      ["3+", "Workshops & Events Conducted"],
+      ["15+", "Learners & Participants Trained"],
+      ["1+", "Training Programs Delivered"],
+      ["300+", "Community Growth"],
+      ["3+", "Research Contributions"],
+      ["30+", "Internship Impact"],
+      ["200+", "Certifications Issued"],
+      ["500+", "Total Individuals Impacted"]
+    ].map(([value, label], i) => (
+
+      <motion.div
+        key={i}
+        className="impact-card"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: i * 0.08 }}
+      >
+        <h3>{value}</h3>
+        <p>{label}</p>
+      </motion.div>
+
+    ))}
+
+  </div>
+
+</section>
+
 
       {/* CTA Section */}
+            
+
       <section className="cta">
         <div className="cta-container">
           <div className="cta-terminal">
@@ -317,4 +448,115 @@ const Home = () => {
   );
 };
 
+
+
 export default Home;
+
+const team = [
+  { name: "Mr_Spice", role: "SOFTWARE DEVELOPMENT", skills: ["Full-stack development", "Testing"] },
+  { name: "Heartking", role: "OPERATION", skills: ["Detection engineering", "Purple teaming"] },
+  { name: "fallacy", role: "GHOST LAB", skills: ["Java", "C", "Python", "SolidWorks"] },
+  { name: "0byte", role: "RESEARCH & DEVELOPMENT", skills: ["Vulnerability assessment", "Penetration testing"] },
+  { name: "RootX", role: "UI / UX DESIGN", skills: ["Python", "UI design", "Cybersecurity"] },
+  { name: "sudoX", role: "UI/UX & DESIGN", skills: ["Python", "UI/UX design"] },
+  { name: "Tanya", role: "UI/UX & DESIGN", skills: ["Python", "UI/UX"] },
+  { name: "rishi.tech", role: "R & D", skills: ["Research", "Technical analysis"] },
+  { name: "SystemsQueen", role: "SOFTWARE DEVELOPER", skills: ["Backend development", "API design", "System architecture"] },
+  { name: "Research Army", role: "R&D", skills: ["NLP (learning)"] },
+  { name: "Ciphera", role: "SOFTWARE DEVELOPMENT", skills: ["Frontend development", "Secure UI structuring"] },
+  { name: "Sushil Sharma", role: "R & D", skills: ["Research"] }
+];
+
+/* ===================== TEAM CARD ===================== */
+
+function TeamCard({ member, rotation }) {
+  const [flip, setFlip] = useState(false);
+
+  return (
+    <div
+      className="team-card-wrapper"
+      style={{
+        transform: `translate(-50%, -50%) rotateY(${rotation}deg) translateZ(500px)`
+      }}
+      onClick={() => setFlip(!flip)}
+    >
+      <motion.div
+        className="team-card"
+        animate={{ rotateY: flip ? 180 : 0 }}
+        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+      >
+        {/* FRONT */}
+        <div className="team-front">
+          <div className="red-strip" />
+          <h3>{member.name}</h3>
+          <p>{member.role}</p>
+          <span>CLICK TO VIEW</span>
+        </div>
+
+        {/* BACK */}
+        <div className="team-back">
+          <div className="red-strip" />
+          <h3>{member.name}</h3>
+          <ul>
+            {member.skills.map((s) => (
+              <li key={s}>
+                <span></span>{s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ===================== TEAM SECTION ===================== */
+
+export function OurTeamSection() {
+  const [rotation, setRotation] = useState(0);
+
+  const handleDrag = (_, info) => {
+    setRotation((prev) => prev + info.delta.x * 0.4);
+  };
+
+  return (
+    <section className="team-section">
+      <div className="team-header">
+  <span className="section-tag">[ PERSONNEL MODULE ]</span>
+  <h2 className="section-title">
+    <span className="title-line"></span>
+    OUR TEAM
+    <span className="title-line"></span>
+  </h2>
+  <p>
+    The operators behind OffSecDiary – researchers, developers, and designers forming the offensive security core.
+  </p>
+</div>
+
+      <div className="team-carousel-container">
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.1}
+          onDrag={handleDrag}
+          className="team-carousel"
+        >
+          {team.map((member, index) => (
+            <TeamCard
+              key={member.name}
+              member={member}
+              rotation={(index * 360) / team.length + rotation}
+            />
+          ))}
+        </motion.div>
+
+        <div className="team-drag-hint">
+          <ChevronLeft />
+          <span>DRAG TO ROTATE TEAM</span>
+          <ChevronRight />
+        </div>
+      </div>
+    </section>
+  );
+}
+

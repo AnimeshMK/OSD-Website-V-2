@@ -1,0 +1,146 @@
+/* ================= PAGE BACKGROUND - Uniform grey ================= */
+
+.join-page {
+  background: #111111;
+  color: #ddd;
+  min-height: 100vh;
+}
+
+/* Section Container - shared with Home page */
+.join-page .unified-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.join-page .section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.join-page .section-tag {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  padding: 0.5rem 1.5rem;
+  border: 1px solid #dc2626;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.join-page .section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e5e5e5;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.join-page .title-line {
+  flex: 0.2;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #dc2626, transparent);
+  min-width: 50px;
+}
+
+/* ================= GRID LAYOUT ================= */
+
+.join-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.eligibility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ================= CARDS ================= */
+
+.join-card,
+.eligibility-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  padding: 26px;
+  transition: 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.join-card:hover,
+.eligibility-card:hover {
+  border-left-color: #dc2626;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+  transform: translateY(-5px);
+}
+
+.join-card h3,
+.eligibility-card h3 {
+  color: #dc2626;
+  margin-bottom: 12px;
+}
+
+/* ================= LIST ================= */
+
+.join-card ul,
+.eligibility-card ul {
+  margin: 16px 0;
+  padding-left: 18px;
+}
+
+.join-card li,
+.eligibility-card li {
+  margin-bottom: 8px;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+/* ================= BUTTON ================= */
+
+.join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: #dc2626;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.join-btn:hover {
+  background: #991b1b;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+}
+
+/* ================= HEADER INTRO ================= */
+
+.join-intro {
+  margin-top: 16px;
+  color: #9ca3af;
+  max-width: 600px;
+  font-size: 1.1rem;
+  font-family: 'Rajdhani', sans-serif;
+}

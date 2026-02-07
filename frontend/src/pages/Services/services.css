@@ -1,0 +1,511 @@
+/* ==========================================================================
+   1. GLOBAL PAGE STYLES - Uniform grey background + Scroll Snap
+   ========================================================================== */
+.services-page {
+  background: #111111;
+  color: #e5e5e5;
+  font-family: 'Rajdhani', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+}
+
+/* Scroll snap sections */
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+}
+
+.services-section-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 50px;
+}
+
+.tools-section-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   2. CUSTOM THEMED HEADERS
+   ========================================================================== */
+.custom-section-header {
+  text-align: center;
+  margin: 60px 0 30px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.header-tag-box {
+  margin-bottom: 15px;
+}
+
+.header-tag {
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 6px 18px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  background: rgba(220, 38, 38, 0.1);
+  text-transform: uppercase;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.header-main-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+.header-main-title h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0;
+  color: #e5e5e5;
+  text-transform: uppercase;
+}
+
+.accent-line {
+  height: 2px;
+  width: 100px;
+}
+
+.accent-line.left {
+  background: linear-gradient(to right, transparent, #dc2626);
+}
+
+.accent-line.right {
+  background: linear-gradient(to left, transparent, #dc2626);
+}
+
+/* ==========================================================================
+   3. SERVICES GRID
+   ========================================================================== */
+.services-hero {
+  text-align: center;
+  padding: 80px 20px 30px;
+}
+
+.services-hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.services-hero span {
+  color: #dc2626;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 0 6%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.service-card {
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  border-left-color: #dc2626;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+}
+
+.service-content {
+  padding: 18px;
+}
+
+.service-content h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  color: #e5e5e5;
+}
+
+.service-content p {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.service-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  margin: 15px 0;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 15px;
+}
+
+.service-link {
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tech-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+/* ==========================================================================
+   4. INTERACTIVE TOOLS SECTION
+   ========================================================================== */
+.tools-interactive-section {
+  padding: 60px 0;
+  background: radial-gradient(circle at 0% 50%, rgba(220, 38, 38, 0.03) 0%, transparent 40%);
+}
+
+.interactive-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+/* Wheel Container Logic */
+.wheel-wrapper {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  margin-left: -300px;
+}
+
+.rotating-wheel {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wheel-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: #555;
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Active Wheel Item Styling */
+.wheel-item.active {
+  color: #fff;
+  z-index: 10;
+}
+
+.wheel-item.active .item-content {
+  background: var(--tool-theme);
+  padding: 12px 30px;
+  border-radius: 50px;
+  color: #000;
+  box-shadow: 0 0 35px var(--tool-theme);
+}
+
+/* ==========================================================================
+   5. TOOL DETAIL CARD
+   ========================================================================== */
+.tool-detail-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 550px;
+}
+
+/* Header & Themed Badge */
+.detail-header {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.detail-icon-box {
+  background: #000;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-title-area h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: 2px;
+  color: #e5e5e5;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);
+  padding: 5px 14px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* Body & Overview */
+.detail-body label {
+  display: block;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 20px 0 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.detail-body p {
+  color: #9ca3af;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* Stats & Telemetry */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.tech-tag {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #dc2626;
+  font-family: 'Courier New', monospace;
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-color);
+  box-shadow: 0 0 12px var(--accent-color);
+}
+
+.progress-val {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  width: 35px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Footer Buttons */
+.detail-footer {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn-execute {
+  background: var(--accent-color);
+  color: #000;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-execute:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+.btn-docs {
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-docs:hover {
+  background: #1a1a1a;
+  border-color: #444;
+}
+
+/* Threat Intel Section */
+.threat-intel {
+  position: relative;
+  background: #111111;
+  z-index: 2;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.capability-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid #dc2626;
+  padding: 2rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.capability-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.capability-card:hover {
+  border-left-color: #ef4444;
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+  transform: translateY(-5px);
+}
+
+.capability-card:hover::before {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(220, 38, 38, 0.1);
+  border: 2px solid #dc2626;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.icon-hex {
+  width: 24px;
+  height: 24px;
+  background: #dc2626;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  animation: rotate-hex 10s linear infinite;
+}
+
+@keyframes rotate-hex {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.card-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e5e5e5;
+  letter-spacing: 2px;
+}
+
+.card-description {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-tech {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 3px;
+  letter-spacing: 1px;
+}

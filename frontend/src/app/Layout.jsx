@@ -1,16 +1,16 @@
+import { Outlet } from "react-router-dom";
 import Header from "../components/common/Header";
 import Footer from "../components/common/Footer";
-import AppRoutes from "./Routes";
-import "../styles/layout.css";
 
 export default function Layout() {
   return (
-    <div className="app-shell">
+    <div style={{ background: "#111", minHeight: "100vh", color: "white", display: "flex", flexDirection: "column" }}>
       <Header />
-      <main className="app-content">
-        <AppRoutes />
+      <main style={{ flex: 1 }}>
+        <Outlet />
       </main>
       <Footer />
     </div>
   );
 }
+

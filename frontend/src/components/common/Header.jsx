@@ -44,6 +44,7 @@ export default function Header() {
           <NavLink to="/blogs" data-cmd="03">BLOGS</NavLink>
           <NavLink to="/certifications" data-cmd="04">CERTIFICATIONS</NavLink>
           <NavLink to="/services" data-cmd="05">SERVICES</NavLink>
+          <NavLink to="/JoinUs" data-cmd="06">JOIN US</NavLink>
         </nav>
 
         {/* CTA */}
