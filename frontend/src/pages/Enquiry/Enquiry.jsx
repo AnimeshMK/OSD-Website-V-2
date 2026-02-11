@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -87,13 +88,20 @@ function FlipCard({ question, answer }) {
 }
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get('service') || 'Pentest';
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     org: "",
-    service: "Pentest",
+    service: "",
     details: ""
   });
+
+  useEffect(() => {
+    setForm(prev => ({ ...prev, service: serviceParam }));
+  }, [serviceParam]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -149,10 +157,16 @@ export default function Contact() {
               value={form.service}
               onChange={(e) => setForm({ ...form, service: e.target.value })}
             >
-              <option value="Pentest">Penetration Testing</option>
-              <option value="RedTeam">Red Team Ops</option>
-              <option value="Audit">Security Audit</option>
-              <option value="Training">OffSec Training</option>
+              <option value="">-- SELECT A SERVICE --</option>
+              <option value="CTF BUILDING & HOSTING">CTF Building & Hosting</option>
+              <option value="OFFENSIVE SECURITY TRAINING">Offensive Security Training</option>
+              <option value="RESEARCH & DEVELOPMENT">Research & Development</option>
+              <option value="FREE WORKSHOPS">Free Workshops</option>
+              <option value="PENETRATION TESTING & VA">Penetration Testing & VA</option>
+              <option value="SECURITY TOOL DEVELOPMENT">Security Tool Development</option>
+              <option value="EXPERT SESSIONS">Expert Sessions</option>
+              <option value="SHADOW CORPS PROGRAM">Shadow Corps Program</option>
+              <option value="Other">Other</option>
             </select>
             <textarea
               placeholder="Mission Details..."
@@ -172,7 +186,7 @@ export default function Contact() {
           animate={{ opacity: 1, x: 0 }}
           className="contact-info"
         >
-          <h3><Phone /> Contact Channels</h3>
+          <h3> Contact Channels</h3>
           <p>📧 offsecdiary@gmail.com</p>
           <p>📞 +91 8871440062</p>
 

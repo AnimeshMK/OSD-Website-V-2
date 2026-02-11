@@ -45,8 +45,8 @@ const events = [
   },
 
   {
-    title: "CISEH Workshop",
-    date: "2026-01-12",
+    title: "CISEH Certification",
+    date: "2026-02-10",
     type: "Workshop",
     description:
       "Hands-on cybersecurity workshop focused on real-world scenarios.",
@@ -72,7 +72,7 @@ const events = [
 
   {
     title: "Red Vector Masterclass",
-    date: "2026-02-15",
+    date: "2026-02-10",
     type: "Training",
     description:
       "Advanced offensive security masterclass focused on attack vectors.",

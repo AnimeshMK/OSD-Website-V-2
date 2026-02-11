@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import "./JoinUs.css";
 
 export default function JoinUs() {
+  const navigate = useNavigate();
   return (
     <div className="join-page">
 
@@ -37,7 +39,7 @@ export default function JoinUs() {
               "3 Months – Practical exploitation",
               "6 Months – Advanced research"
             ]}
-            link="https://forms.gle/6FohuwASUEpcDP54A"
+            onClick={() => navigate("/training-form")}
             button="Apply for Training"
           />
 
@@ -50,7 +52,7 @@ export default function JoinUs() {
               "Task-driven learning",
               "Mentorship ecosystem"
             ]}
-            link="https://forms.gle/oUZd5SQjzxmHrgHi7"
+            onClick={() => navigate("/internship-form")}
             button="Apply for Internship"
           />
 
@@ -63,7 +65,7 @@ export default function JoinUs() {
               "Leadership & outreach",
               "Security advocacy"
             ]}
-            link="https://forms.gle/4RM4q2UrhW9fWMkX9"
+            onClick={() => navigate("/shadow-corps-form")}
             button="Join Shadow Corps"
           />
 
@@ -102,7 +104,7 @@ export default function JoinUs() {
 
 /* ================= CARD COMPONENTS ================= */
 
-function JoinCard({ title, points, link, button }) {
+function JoinCard({ title, points, onClick, button }) {
   return (
     <motion.div
       className="join-card"
@@ -117,9 +119,9 @@ function JoinCard({ title, points, link, button }) {
         ))}
       </ul>
 
-      <a href={link} target="_blank" rel="noreferrer" className="join-btn">
+      <button onClick={onClick} className="join-btn">
         {button}
-      </a>
+      </button>
     </motion.div>
   );
 }

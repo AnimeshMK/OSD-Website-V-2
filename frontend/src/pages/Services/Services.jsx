@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bug, Lock, FileCode, Server, Database, Shield,
@@ -126,6 +127,7 @@ const toolsData = [
 
 export default function Services() {
   const [activeIndex, setActiveIndex] = useState(1);
+  const navigate = useNavigate();
   const activeTool = toolsData[activeIndex];
   const rotationAngle = (activeIndex * -30);
 
@@ -161,9 +163,12 @@ export default function Services() {
                   ))}
                 </div>
 
-                <span className="service-link">
+                <button 
+                  className="service-link"
+                  onClick={() => navigate(`/services/${i}`)}
+                >
                   Explore →
-                </span>
+                </button>
 
               </div>
             </motion.div>
@@ -245,8 +250,7 @@ export default function Services() {
                   </div>
                 </div>
                 <div className="detail-footer">
-                  <button className="btn-execute" style={{ background: activeTool.color }}>EXECUTE MODULE <ArrowRight size={18}/></button>
-                  <button className="btn-docs">DOCS ↗</button>
+                  <button className="btn-execute" style={{ background: activeTool.color }}>KNOW MORE <ArrowRight size={18}/></button>
                 </div>
               </motion.div>
             </AnimatePresence>

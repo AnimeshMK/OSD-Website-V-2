@@ -301,18 +301,7 @@ const Home = () => {
                
             .map((capability, index) => (
               <div className="capability-card" key={index}>
-                <div className="card-header">
-                  <div className="card-icon">
-                    <div className="icon-hex"></div>
-                  </div>
-                  <h3 className="card-title">{capability.title}</h3>
-                </div>
-                <p className="card-description">{capability.description}</p>
-                <div className="card-footer">
-                  {capability.techs.map((tech, i) => (
-                    <span className="card-tech" key={i}>{tech}</span>
-                  ))}
-                </div>
+                <h3 className="card-title">{capability.title}</h3>
               </div>
             ))}
           </div>
@@ -384,12 +373,12 @@ const Home = () => {
   <div className="impact-grid">
 
     {[
-      ["3+", "Workshops & Events Conducted"],
-      ["15+", "Learners & Participants Trained"],
-      ["1+", "Training Programs Delivered"],
+      ["50+", "Workshops & Events Conducted"],
+      ["85+", "Learners & Participants Trained"],
+      ["95+", "Training Programs Delivered"],
       ["300+", "Community Growth"],
-      ["3+", "Research Contributions"],
-      ["30+", "Internship Impact"],
+      ["200+", "Research Contributions"],
+      ["150+", "Internship Impact"],
       ["200+", "Certifications Issued"],
       ["500+", "Total Individuals Impacted"]
     ].map(([value, label], i) => (

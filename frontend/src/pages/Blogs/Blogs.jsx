@@ -38,62 +38,15 @@ const blogPosts = [
 
 export default function Blogs() {
   return (
-    <div className="blogs-page">
-      {/* SECTION HEADER (Based on OffSec Theme) */}
-      <header className="custom-section-header">
-        <div className="header-tag-box">
-          <span className="header-tag">[ OPERATIONAL INTEL ]</span>
-        </div>
-        <div className="header-main-title">
+    <div className="blogs-page" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ textAlign: 'center', color: '#fcfcfc' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '30px', marginBottom: '20px' }}>
           <div className="accent-line left"></div>
-          <h2>Technical Blogs</h2>
+          <h1 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '48px', margin: 0 }}>COMING SOON</h1>
           <div className="accent-line right"></div>
         </div>
-      </header>
-
-      {/* BLOG GRID */}
-      <section className="blogs-grid">
-        {blogPosts.map((post, i) => (
-          <motion.article 
-            className="blog-card"
-            key={post.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <div className="blog-image-wrapper">
-              <img src={post.image} alt={post.title} />
-              <div className="blog-category-tag">{post.category}</div>
-            </div>
-
-            <div className="blog-content">
-              <div className="blog-meta-top">
-                <span className="blog-id">{post.id}</span>
-                <span className="blog-date">{post.date}</span>
-              </div>
-              
-              <h3 className="blog-title">{post.title}</h3>
-              <p className="blog-excerpt">{post.excerpt}</p>
-
-              <div className="blog-footer">
-                <div className="author-info">
-                  <User size={14} className="icon-red" />
-                  <span>{post.author}</span>
-                </div>
-                <div className="read-info">
-                  <Clock size={14} />
-                  <span>{post.readTime}</span>
-                </div>
-              </div>
-
-              <button className="btn-read-more">
-                DECRYPT ENTRY <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.article>
-        ))}
-      </section>
+        <p style={{ color: '#c0c0c0', fontSize: '18px' }}>We're rebuilding the Technical Blogs. Check back soon for deep technical write-ups and research logs.</p>
+      </div>
     </div>
   );
 }
