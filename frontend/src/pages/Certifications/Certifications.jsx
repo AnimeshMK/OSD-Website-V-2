@@ -1,98 +1,135 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Shield, Award, Terminal, Code, Cpu, Search } from "lucide-react";
+import { useState } from "react";
 import "./certifications.css";
 
-const certs = [
-  {
-    title: "OSCP",
-    fullName: "Offensive Security Certified Professional",
-    issuer: "OffSec",
-    status: "VERIFIED",
-    id: "OS-101-2345",
-    tags: ["Pen-Testing", "Network Admin"],
-    icon: <Terminal size={24} />,
-    color: "#dc2626"
-  },
-  {
-    title: "OSWE",
-    fullName: "Offensive Security Web Expert",
-    issuer: "OffSec",
-    status: "ACTIVE",
-    id: "OS-200-9876",
-    tags: ["Web Exploitation", "Code Review"],
-    icon: <Code size={24} />,
-    color: "#dc2626"
-  },
-  {
-    title: "OSEP",
-    fullName: "Offensive Security Experienced Pentester",
-    issuer: "OffSec",
-    status: "VERIFIED",
-    id: "OS-300-5541",
-    tags: ["Evasion", "Red Teaming"],
-    icon: <Shield size={24} />,
-    color: "#dc2626"
-  }
+const categories = [
+  { id: "ctf-part", label: "CTF Participation", json: "/data/ctf_participation.json" },
+  { id: "ctf-win", label: "CTF Winners", json: "/data/ctf_winners.json" },
+  { id: "intern-cert", label: "Certifications", json: "/data/internship_certificates.json" },
+  { id: "guest-cert", label: "Guest Speakers", json: "/data/internship_guest_speakers.json" },
+  { id: "sr-cert", label: "Special Recognition", json: "/data/internship_special_recognition.json" },
+  { id: "ctf-badge", label: "CTF Badges", json: "/data/ctf_winner_badges.json" },
+  { id: "shadow-badge", label: "Shadow Corps", json: "/data/shadow_corps_badges.json" },
+  { id: "cadet-badge", label: "Cadet Badges", json: "/data/cadet_badges.json" }
 ];
 
 export default function Certifications() {
+  const [activeCategory, setActiveCategory] = useState(null);
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleVerify = async (e) => {
+    e.preventDefault();
+    if (!activeCategory) return;
+
+    setLoading(true);
+    setResult(null);
+
+    try {
+      const res = await fetch(activeCategory.json);
+      const data = await res.json();
+      const info = data[input.trim().toUpperCase()];
+
+      if (!info) {
+        setResult({ valid: false });
+      } else {
+        setResult({ valid: true, data: info });
+      }
+    } catch {
+      setResult({ error: true });
+    }
+
+    setLoading(false);
+  };
+
   return (
-    <div className="certs-page">
-      {/* SECTION HEADER */}
-      <header className="custom-section-header">
+    <div className="cert-page">
+
+      {/* HEADER */}
+      <div className="custom-section-header">
         <div className="header-tag-box">
-          <span className="header-tag">[ ACCREDITATION LOG ]</span>
+          <span className="header-tag">[ VERIFICATION PORTAL ]</span>
         </div>
         <div className="header-main-title">
           <div className="accent-line left"></div>
-          <h2>Certifications</h2>
+          <h2>UNIVERSAL CERTIFICATE VERIFICATION</h2>
           <div className="accent-line right"></div>
         </div>
-      </header>
+      </div>
 
-      {/* CERTIFICATIONS GRID */}
-      <section className="certs-grid">
-        {certs.map((cert, i) => (
-          <motion.div 
-            className="cert-card"
-            key={cert.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            viewport={{ once: true }}
+      {/* CATEGORY BUTTONS */}
+      <div className="cert-category-grid">
+        {categories.map(cat => (
+          <button
+            key={cat.id}
+            className={`cert-btn ${activeCategory?.id === cat.id ? "active" : ""}`}
+            onClick={() => {
+              setActiveCategory(cat);
+              setResult(null);
+            }}
           >
-            <div className="cert-card-border"></div>
-            <div className="cert-header">
-              <div className="cert-icon-box" style={{ "--cert-color": cert.color }}>
-                {cert.icon}
-              </div>
-              <div className="cert-status-badge">
-                <span className="pulse-dot"></span>
-                {cert.status}
-              </div>
-            </div>
-
-            <div className="cert-body">
-              <div className="cert-id">{cert.id}</div>
-              <h3>{cert.title}</h3>
-              <p>{cert.fullName}</p>
-              
-              <div className="cert-tags">
-                {cert.tags.map(tag => (
-                  <span key={tag} className="cert-tag">{tag}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="cert-footer">
-              <button className="btn-verify">
-                VALIDATE CREDENTIALS <Award size={14} />
-              </button>
-            </div>
-          </motion.div>
+            {cat.label}
+          </button>
         ))}
-      </section>
+      </div>
+
+      {/* VERIFICATION PANEL */}
+      {activeCategory && (
+        <div className="verify-wrapper">
+          <h3>{activeCategory.label}</h3>
+
+          <form onSubmit={handleVerify} className="verify-form">
+            <input
+              type="text"
+              placeholder="Enter Certificate ID"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              required
+            />
+            <button type="submit">Verify</button>
+          </form>
+
+          <div className="results">
+            {loading && <div className="loading">Checking...</div>}
+
+            {result?.valid === false && (
+              <div className="invalid">
+                ❌ Certificate Not Found
+              </div>
+            )}
+
+            {result?.error && (
+              <div className="invalid">
+                Error loading registry.
+              </div>
+            )}
+
+            {result?.valid && (
+              <div className="valid">
+                ✅ Certificate Verified
+                <div className="details">
+                  {Object.entries(result.data).map(([k, v]) =>
+                    k !== "badge_image" ? (
+                      <p key={k}>
+                        <strong>{k.toUpperCase()}:</strong> {v}
+                      </p>
+                    ) : null
+                  )}
+
+                  {result.data.badge_image && (
+                    <img
+                      src={result.data.badge_image}
+                      alt="Badge"
+                      className="badge-img"
+                    />
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
