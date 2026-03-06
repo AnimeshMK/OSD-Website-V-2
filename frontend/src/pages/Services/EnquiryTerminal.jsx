@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Send, ArrowRight } from "lucide-react";
+import api from "../../services/api";
 import "./enquiry-terminal.css";
 
 const servicesData = [
@@ -58,11 +59,11 @@ const servicesData = [
 export default function EnquiryTerminal() {
   const { id } = useParams();
   const navigate = useNavigate();
-  
+
   // Get service from URL if provided, otherwise start with empty
   const serviceIndex = id ? parseInt(id) : null;
-  const initialService = serviceIndex !== null && servicesData[serviceIndex] 
-    ? servicesData[serviceIndex].title 
+  const initialService = serviceIndex !== null && servicesData[serviceIndex]
+    ? servicesData[serviceIndex].title
     : "";
 
   const [form, setForm] = useState({
@@ -75,10 +76,11 @@ export default function EnquiryTerminal() {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-    setTimeout(() => {
+    try {
+      await api.post("/api/enquiry", form);
       alert("TRANSMISSION SUCCESSFUL\nSecure channel established.");
       setForm({
         name: "",
@@ -87,8 +89,12 @@ export default function EnquiryTerminal() {
         service: "",
         details: "",
       });
+    } catch (err) {
+      const msg = err.response?.data?.error || "Something went wrong. Please try again.";
+      alert("TRANSMISSION FAILED\n" + msg);
+    } finally {
       setIsSubmitted(false);
-    }, 500);
+    }
   };
 
   return (

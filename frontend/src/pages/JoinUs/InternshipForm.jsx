@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Send, ArrowRight } from "lucide-react";
+import api from "../../services/api";
 import "./join-forms.css";
 
 export default function InternshipForm() {
@@ -19,10 +20,11 @@ export default function InternshipForm() {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-    setTimeout(() => {
+    try {
+      await api.post("/api/internship", form);
       alert("APPLICATION SUBMITTED\nWe'll review your internship application and get back to you soon!");
       setForm({
         name: "",
@@ -34,8 +36,12 @@ export default function InternshipForm() {
         skills: "",
         motivation: ""
       });
+    } catch (err) {
+      const msg = err.response?.data?.error || "Something went wrong. Please try again.";
+      alert("SUBMISSION FAILED\n" + msg);
+    } finally {
       setIsSubmitted(false);
-    }, 500);
+    }
   };
 
   return (

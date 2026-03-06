@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import api from "../../services/api";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -38,22 +39,22 @@ const faqs = [
     answer: "Yes. Certificates are issued for all programs."
   }
 
-        ,{ 
-  question: "HOW DO I REGISTER FOR EVENTS OR WORKSHOPS?",
-  answer: "All registrations are announced through our official website and social platforms. Each event has a dedicated registration link when it goes live."
-},
-{
-  question: "DO YOU PROVIDE HANDS-ON LAB ACCESS?",
-  answer: "Yes. Most of our trainings and workshops include real-world labs, vulnerable machines, and guided exploitation environments."
-},
-{
-  question: "CAN COLLEGES OR COMPANIES COLLABORATE WITH OFFSECDIARY?",
-  answer: "Absolutely. We collaborate for workshops, training sessions, security audits, and CTF hosting. Use the Enquiry page to initiate contact."
-},
-{
-  question: "IS OFFSECDIARY A CERTIFIED ORGANIZATION?",
-  answer: "OffSecDiary operates as an independent cybersecurity research and training initiative. Certificates issued are skill-based participation and achievement certificates."
-}
+  , {
+    question: "HOW DO I REGISTER FOR EVENTS OR WORKSHOPS?",
+    answer: "All registrations are announced through our official website and social platforms. Each event has a dedicated registration link when it goes live."
+  },
+  {
+    question: "DO YOU PROVIDE HANDS-ON LAB ACCESS?",
+    answer: "Yes. Most of our trainings and workshops include real-world labs, vulnerable machines, and guided exploitation environments."
+  },
+  {
+    question: "CAN COLLEGES OR COMPANIES COLLABORATE WITH OFFSECDIARY?",
+    answer: "Absolutely. We collaborate for workshops, training sessions, security audits, and CTF hosting. Use the Enquiry page to initiate contact."
+  },
+  {
+    question: "IS OFFSECDIARY A CERTIFIED ORGANIZATION?",
+    answer: "OffSecDiary operates as an independent cybersecurity research and training initiative. Certificates issued are skill-based participation and achievement certificates."
+  }
 
 ];
 
@@ -103,26 +104,32 @@ export default function Contact() {
     setForm(prev => ({ ...prev, service: serviceParam }));
   }, [serviceParam]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("TRANSMISSION SUCCESSFUL\nSecure channel established.");
-    setForm({ name: "", email: "", org: "", service: "Pentest", details: "" });
+    try {
+      await api.post("/api/enquiry", form);
+      alert("TRANSMISSION SUCCESSFUL\nSecure channel established.");
+      setForm({ name: "", email: "", org: "", service: "Pentest", details: "" });
+    } catch (err) {
+      const msg = err.response?.data?.error || "Something went wrong. Please try again.";
+      alert("TRANSMISSION FAILED\n" + msg);
+    }
   };
 
   return (
     <div className="contact-page">
       {/* HEADER */}
       <header className="custom-section-header">
-  <div className="header-tag-box">
-    <span className="header-tag">[ ENQUIRY TERMINAL ]</span>
-  </div>
-  <div className="header-main-title">
-    <div className="accent-line left"></div>
-    <h2>Contact Us</h2>
-    <div className="accent-line right"></div>
-  </div>
-  <p className="contact-system-subtitle">[ INITIATING SECURE COMMUNICATION CHANNEL ]</p>
-</header>
+        <div className="header-tag-box">
+          <span className="header-tag">[ ENQUIRY TERMINAL ]</span>
+        </div>
+        <div className="header-main-title">
+          <div className="accent-line left"></div>
+          <h2>Contact Us</h2>
+          <div className="accent-line right"></div>
+        </div>
+        <p className="contact-system-subtitle">[ INITIATING SECURE COMMUNICATION CHANNEL ]</p>
+      </header>
 
       <div className="contact-grid">
 
@@ -200,7 +207,7 @@ export default function Contact() {
           <div className="official-box">
             <Shield />
             <p>
-              [SYSTEM ADVISORY]  
+              [SYSTEM ADVISORY]
               Use email or secure enquiry for sensitive communication.
             </p>
           </div>
@@ -209,24 +216,24 @@ export default function Contact() {
       </div>
 
       {/* ================= FAQ HEADER ================= */}
-<section className="faq-section">
-  <header className="custom-section-header" style={{ marginTop: '100px' }}>
-    <div className="header-tag-box">
-      <span className="header-tag">[ KNOWLEDGE BASE ]</span>
-    </div>
-    <div className="header-main-title">
-      <div className="accent-line left"></div>
-      <h2>Debriefing FAQ</h2>
-      <div className="accent-line right"></div>
-    </div>
-  </header>
-  
-  <div className="faq-grid">
-    {faqs.map((faq, i) => (
-      <FlipCard key={i} {...faq} />
-    ))}
-  </div>
-</section>
+      <section className="faq-section">
+        <header className="custom-section-header" style={{ marginTop: '100px' }}>
+          <div className="header-tag-box">
+            <span className="header-tag">[ KNOWLEDGE BASE ]</span>
+          </div>
+          <div className="header-main-title">
+            <div className="accent-line left"></div>
+            <h2>Debriefing FAQ</h2>
+            <div className="accent-line right"></div>
+          </div>
+        </header>
+
+        <div className="faq-grid">
+          {faqs.map((faq, i) => (
+            <FlipCard key={i} {...faq} />
+          ))}
+        </div>
+      </section>
 
     </div>
   );
